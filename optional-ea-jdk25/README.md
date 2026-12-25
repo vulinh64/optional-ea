@@ -5,7 +5,8 @@
 > work such as validating an email, but it isn't zero, and it can matter in very hot loops. Avoid
 > starting a new chain for every field.
 >
-> Unlike the builder in `builder-ea`, escape analysis does **not** always remove the `Optional`s.
+> Unlike the builder in `builder-ea`, HotSpot's escape analysis does **not** always remove the
+> `Optional`s.
 
 Follow-up with `Optional` as a value class (JEP 401):
 [`../optional-ea-jdk-28-valhalla`](../optional-ea-jdk-28-valhalla/README.md).
@@ -35,6 +36,10 @@ same rules, order and early exit:
 - `nullChecks`: plain `if` statements.
 - `optionalChain`: one chain on the employee, with one nested chain for address and city.
 - `optionalPerField`: a new `Optional.ofNullable(employee).map(…)…` chain for every field.
+
+So `optionalPerField` differs from `optionalChain` in two ways: it creates more `Optional`s, and it walks
+from the employee to the address and city again for each field. It doesn't stand for all code with several
+`Optional`s: keeping the address in a variable, for example, would avoid some of the repeated walking.
 
 The tests check all three against 24 named cases, and against each other on all 3,625 combinations
 of null, empty, invalid and valid values.
@@ -73,6 +78,7 @@ Raw JMH output: [escape analysis on](results/2026-12-25-jdk25.json),
    per-field ones, but one of the chain's three survives (16 B). The main reason is that `filter`
    returns either the same `Optional` or the shared empty one, and C2 can't always remove an object
    where such paths merge; see [below](#why-some-optionals-survive-patching-filter).
+   This describes C2 in this JDK, not escape analysis in general.
 4. **Mixed data is the harder case.** On uniform lists every branch goes the same way. On mixed lists
    more `Optional`s survive, and `optionalPerField` is up to 4.7× slower than null checks
    (`COMBINATIONS`), although that is still only 8 ns.
@@ -138,8 +144,12 @@ Raw JMH output: [escape analysis on](results/2026-12-25-jdk25-address-last.json)
   performance cores). Some background services were running. Compare the versions with each other
   rather than relying on the absolute times.
 - 2 forks × 5 one-second iterations; errors are 99.9% confidence intervals.
-- The lists have a fixed order and share string values, so branch prediction and caching do better
-  than they might on production data.
+- The lists are shuffled with a fixed seed, but every pass repeats the same 4,096 employees in the same
+  order, and they share string values. Branch prediction and caching may therefore do better than on
+  production data. Another seed wouldn't change that; a much longer list might.
+- No list isolates mixed data without the email parser. `BAD_POSTAL` never reaches it, but is uniform.
+  `COMBINATIONS` is mixed and reaches it for only 32 of its 4,096 employees, but nearly all of them fail
+  early.
 - Only code fully compiled by C2 was measured, not startup or the interpreter.
 
 ## Run it

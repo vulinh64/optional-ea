@@ -17,6 +17,10 @@
 > **With JEP 401 (JDK 28, preview on):** `Optional` becomes a value class, and that small overhead
 > nearly disappears. In our tests it allocated no extra memory, and the extra time was close to zero
 > in most cases. Upgrading to JDK 28 isn't enough: it takes `--enable-preview`.
+>
+> **Check order can matter more than either.** Running the slow email check before the address checks
+> took plain null checks from 43 to 105 ns on a list with many invalid addresses, but only from 118 to
+> 125 ns on one where 90% of employees are valid (JDK 25).
 
 The ranges cover the three mixed lists of employees (`COMBINATIONS`, `EACH_CASE`, `MOSTLY_VALID`),
 with escape analysis on. They are for a chain with the address check nested in it; for a flat chain,
@@ -25,6 +29,23 @@ headers are smaller by default from JDK 27, which lowers the totals for every ve
 
 On one uniform list (`BAD_POSTAL`), preview mode made all three versions 0.4–1.0 ns slower, null
 checks included. The cause wasn't investigated.
+
+## What these results do and don't show
+
+- **Measured:** the time and allocation of these validators, on one laptop, with two builds of HotSpot
+  (Temurin 25.0.5.1 and JDK 28 EA build 29), in code fully compiled by C2.
+- **About HotSpot, not Java in general:** which `Optional`s go away is decided by C2's escape analysis
+  and scalar replacement. The Java specifications don't promise either, and the outcome depends on
+  inlining, control flow and the JDK version. Other JVMs may behave differently.
+- **The cost is absolute, its weight is relative:** a few nanoseconds are about 5% of a validation that
+  parses an email (`MOSTLY_VALID`), but nearly double the time of one that rarely gets that far
+  (`COMBINATIONS`: 2.2 to 4.2 ns). Both are for one chain on JDK 25.
+- **Value classes don't make every `Optional` free:** every `Optional` here is created and used within
+  one validator. Not tested: an `Optional` stored in a field or collection, returned from a method that
+  isn't inlined, or passed through an interface or generic code. There is already one counterexample: with
+  escape analysis off, `Optional<Long>` in [`optional-ea-long`](optional-ea-long/README.md) allocated
+  24–32 B per number even with preview on.
+- **Preview means preview:** JEP 401 is off by default in this build and may still change.
 
 ## Going further: value records everywhere
 

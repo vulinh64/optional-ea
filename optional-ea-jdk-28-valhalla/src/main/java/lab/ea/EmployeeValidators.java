@@ -49,8 +49,8 @@ public final class EmployeeValidators {
   }
 
   /**
-   * A new Optional chain from the root for every field, as often seen in real code. The repeated
-   * {@code ofNullable} is deliberate, although only the first call can see a null employee.
+   * A new, independent Optional chain from the root for every field. The repeated {@code ofNullable}
+   * is deliberate, although only the first call can see a null employee.
    */
   public static boolean optionalPerField(Employee employee) {
     return Optional.ofNullable(employee)
