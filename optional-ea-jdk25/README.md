@@ -70,15 +70,47 @@ Raw JMH output: [escape analysis on](results/2026-12-25-jdk25.json),
 2. **`BAD_POSTAL` isolates the `Optional` cost.** With escape analysis off, the bytes match the
    source: 3 `Optional`s × 16 B = 48 B for the chain, and 15 × 16 B = 240 B per field.
 3. **Escape analysis removes many `Optional`s, not all.** On `BAD_POSTAL` it removes all 15 of the
-   per-field ones, but one of the chain's three survives (16 B). A likely reason is that `filter`
+   per-field ones, but one of the chain's three survives (16 B). The main reason is that `filter`
    returns either the same `Optional` or the shared empty one, and C2 can't always remove an object
-   where such paths merge. This wasn't checked in the compiler output.
+   where such paths merge; see [below](#why-some-optionals-survive-patching-filter).
 4. **Mixed data is the harder case.** On uniform lists every branch goes the same way. On mixed lists
    more `Optional`s survive, and `optionalPerField` is up to 4.7× slower than null checks
    (`COMBINATIONS`), although that is still only 8 ns.
 5. **`ALL_VALID` doesn't show that `Optional` is faster.** The 3–5% differences run the "wrong" way.
    That is more likely down to how the JIT compiled each version around the parser; the cause wasn't
    investigated.
+
+## Why some `Optional`s survive: patching `filter`
+
+To test the explanation above, the same benchmark ran against patched versions of the JDK's own
+`java.util.Optional` (`--patch-module`). In one, `filter` always returns a new `Optional`; in the
+other, `ofNullable` does. Either way, that method no longer chooses between two objects. The control
+is the unchanged source, recompiled and patched in the same way.
+
+Extra memory of `optionalChain` over `nullChecks`, escape analysis on:
+
+| List | JDK's own | Control | `filter` patched | `ofNullable` patched |
+|---|---:|---:|---:|---:|
+| `BAD_POSTAL` | 16.0 B | 16.0 B | **0 B** | 16.0 B |
+| `COMBINATIONS` | 19.1 B | 19.1 B | **0.8 B** | 19.1 B |
+| `EACH_CASE` | 38.6 B | 38.6 B | **10.7 B** | 44.2 B |
+| `MOSTLY_VALID` | 46.7 B | 46.7 B | **15.3 B** | 47.0 B |
+
+- **`filter` is the main cause.** Without its merge, 67–100% of the extra memory goes away, even
+  though the source now creates more objects. Patching `ofNullable` doesn't help.
+- **It isn't the only cause.** What keeps the last 11–15 B on `EACH_CASE` and `MOSTLY_VALID` wasn't
+  investigated.
+- **`BAD_POSTAL` is the least stable list.** In shorter trial runs, not published here, the control
+  gave 32 B and the `ofNullable` patch 0 B. The mixed lists gave the same picture every time.
+- **Only the memory is reported.** The times were too noisy in this run to compare the versions.
+  They are in the raw output.
+
+`nullChecks` allocated the same in all four, so patching doesn't affect the baseline.
+
+Raw JMH output: [JDK's own](results/2026-12-25-jdk25-patched-optional-stock.json),
+[control](results/2026-12-25-jdk25-patched-optional-control.json),
+[`filter`](results/2026-12-25-jdk25-patched-optional-filter.json),
+[`ofNullable`](results/2026-12-25-jdk25-patched-optional-of-nullable.json).
 
 ## Address last: one flat chain
 
@@ -126,3 +158,10 @@ taskset -c 0-3 java -jar target/benchmarks.jar 'WithNoEA$' -p scenario=EACH_CASE
 ```
 
 `taskset` picks the performance cores of this CPU; adjust or drop it elsewhere.
+
+The patched `Optional` experiment has its own [script](experiments/run-patched-optional.sh), about 13
+minutes. It needs a JDK 25 that includes `lib/src.zip`:
+
+```bash
+experiments/run-patched-optional.sh
+```
