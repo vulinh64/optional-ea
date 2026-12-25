@@ -5,7 +5,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -215,7 +215,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -425,7 +425,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -635,7 +635,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -845,7 +845,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -1018,7 +1018,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -1191,7 +1191,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -1401,7 +1401,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -1611,7 +1611,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -1821,7 +1821,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -2031,7 +2031,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -2204,7 +2204,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -2377,7 +2377,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -2587,7 +2587,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -2797,7 +2797,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -3007,7 +3007,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -3217,7 +3217,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],
@@ -3390,7 +3390,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 2,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "--enable-preview"
         ],

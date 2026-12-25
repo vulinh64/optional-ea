@@ -5,7 +5,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 1,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "-XX:-UseCompactObjectHeaders"
         ],
@@ -170,7 +170,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 1,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "-XX:-UseCompactObjectHeaders"
         ],
@@ -335,7 +335,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 1,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "-XX:-UseCompactObjectHeaders"
         ],
@@ -500,7 +500,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 1,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
             "-XX:-UseCompactObjectHeaders"
         ],

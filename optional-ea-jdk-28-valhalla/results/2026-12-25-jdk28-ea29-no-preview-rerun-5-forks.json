@@ -5,7 +5,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",
@@ -221,7 +221,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",
@@ -485,7 +485,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",
@@ -701,7 +701,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",
@@ -965,7 +965,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",
@@ -1181,7 +1181,7 @@
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 5,
-        "jvm" : "/home/linhnv2/.jdks/openjdk-28-ea+29/bin/java",
+        "jvm" : "~/.jdks/openjdk-28-ea+29/bin/java",
         "jvmArgs" : [
         ],
         "jdkVersion" : "28-ea",

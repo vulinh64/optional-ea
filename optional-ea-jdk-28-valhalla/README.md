@@ -71,8 +71,9 @@ were the same in both runs.
 1. **The memory cost is gone.** Without preview, escape analysis has to prove that each `Optional`
    can be removed, and on mixed data it often can't. A value object has no identity, so C2 can handle
    it as its field alone.
-2. **It doesn't depend on escape analysis.** With it off, a chain per field goes from 15 `Optional`s
-   (240 B) to none, and from 23.4 ns to 3.9 ns.
+2. **Here, it doesn't depend on escape analysis.** With it off, a chain per field goes from 15 `Optional`s
+   (240 B) to none, and from 23.4 ns to 3.9 ns. That isn't always so: `Optional<Long>` in
+   [`../optional-ea-long`](../optional-ea-long/README.md) still allocates with escape analysis off.
 3. **The style matters much less.** On `COMBINATIONS`, a chain per field took 4.6× as long as null
    checks without preview and 1.1× with it.
 4. **Preview made `BAD_POSTAL` slower for every version.** Null checks went from 2.65 to 3.63 ns in
