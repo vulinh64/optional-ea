@@ -118,6 +118,34 @@ Raw JMH output: [JDK's own](results/2026-12-25-jdk25-patched-optional-stock.json
 [`filter`](results/2026-12-25-jdk25-patched-optional-filter.json),
 [`ofNullable`](results/2026-12-25-jdk25-patched-optional-of-nullable.json).
 
+## Do the lambdas cost anything?
+
+None of the lambdas in the validators captures a variable, so the JVM can reuse one object for each. The
+numbers with escape analysis off agree: 48 B and 240 B are exactly the `Optional`s.
+
+`CapturingLambdaBenchmark` tests the other case. It runs a short chain (name, then age) with the minimum
+age either as a constant, `e -> e.age() >= MIN_AGE`, or as a captured `int` parameter,
+`e -> e.age() >= minAge`:
+
+| Mode | List | Constant | Captured |
+|---|---|---:|---:|
+| Default | `ALL_VALID` | 1.35 ± 0.02 ns, 0 B | 1.45 ± 0.08 ns, 0 B |
+| | `COMBINATIONS` | 2.66 ± 0.02 ns, 16 B | 2.98 ± 0.05 ns, 16 B |
+| Escape analysis off | `ALL_VALID` | 2.80 ± 0.03 ns, 16 B | 4.29 ± 0.10 ns, **32 B** |
+| | `COMBINATIONS` | 2.86 ± 0.03 ns, 16 B | 4.06 ± 0.05 ns, **32 B** |
+| `filter` not inlined | `ALL_VALID` | 5.51 ± 0.11 ns, 16 B | 6.43 ± 0.11 ns, **32 B** |
+| | `COMBINATIONS` | 11.2 ± 2.0 ns, 16 B | 12.1 ± 2.5 ns, **32 B** |
+
+- **A capturing lambda is a new 16 B object each time,** and escape analysis removes it when `filter` is
+  inlined. It then adds no memory and 0.1–0.3 ns.
+- **It comes back when `filter` isn't inlined,** because the lambda is then passed to a real call and
+  escapes. Inlining was turned off by hand here (`-XX:CompileCommand=dontinline`), to imitate code where
+  C2 gives up on it.
+- The constant version never allocates for its lambda: its 16 B are the `Optional`.
+
+2 forks × 5 one-second iterations, after 3 for warm-up. Raw JMH output:
+[results](results/2026-12-25-jdk25-capturing-lambda.json).
+
 ## Address last: one flat chain
 
 `optionalFlatChain` checks name, age and email first, then maps to the address and city, so nothing is
@@ -159,12 +187,18 @@ mvn package
 taskset -c 0-3 java -jar target/benchmarks.jar -prof gc
 ```
 
-That runs everything, about 19 minutes. The published run of the original benchmark left out four lists with escape analysis
+That runs everything, about 23 minutes. The published run of the original benchmark left out four lists with escape analysis
 off, and took about 9:
 
 ```bash
 taskset -c 0-3 java -jar target/benchmarks.jar 'Benchmark\.(nullChecks|optionalChain|optionalPerField)$' -prof gc
-taskset -c 0-3 java -jar target/benchmarks.jar 'WithNoEA$' -p scenario=EACH_CASE,BAD_POSTAL -prof gc
+taskset -c 0-3 java -jar target/benchmarks.jar 'OptionalVsNullCheckBenchmark\..*WithNoEA$' -p scenario=EACH_CASE,BAD_POSTAL -prof gc
+```
+
+The capturing lambda benchmark alone takes about 4:
+
+```bash
+taskset -c 0-3 java -jar target/benchmarks.jar CapturingLambda -prof gc
 ```
 
 `taskset` picks the performance cores of this CPU; adjust or drop it elsewhere.
