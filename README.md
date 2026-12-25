@@ -62,6 +62,7 @@ Extra cost of the flat chain:
 | [`optional-ea-jdk25`](optional-ea-jdk25/README.md) | the validation rules, the test data and the JDK 25 results |
 | [`optional-ea-jdk-28-valhalla`](optional-ea-jdk-28-valhalla/README.md) | JDK 28 EA build 29, preview off and on, and the effect of compact object headers |
 | [`optional-ea-jdk-28-valhalla-value-records`](optional-ea-jdk-28-valhalla-value-records/README.md) | the same with `Employee`, `Address` and `City` as value records, preview on |
+| [`optional-ea-long`](optional-ea-long/README.md) | a separate, smaller test: `Optional<Long>` against `OptionalLong` in a tight loop |
 
-All use the same Java source, apart from `record` becoming `value record` in the last one. Measured with JMH on one laptop, and JDK 28 is an early-access build,
+The first three use the same Java source, apart from `record` becoming `value record` in the third. Measured with JMH on one laptop, and JDK 28 is an early-access build,
 so rely on the comparisons more than on the exact numbers.
