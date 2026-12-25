@@ -55,6 +55,13 @@ With escape analysis off (`-XX:-DoEscapeAnalysis`):
 | | `optionalOfLong` | 3.81 ± 0.16 ns, 40 B | 2.90 ± 0.03 ns, 32 B | 3.08 ns, 32 B |
 | | `optionalLong` | 2.11 ± 0.06 ns, 24 B | 2.06 ± 0.03 ns, 24 B | 0.38 ns, 0 B |
 
+Compact object headers, off by default in JDK 25 and on in this JDK 28 build, explain why a boxed `Long`
+shrinks from 24 to 16 B even with escape analysis off. The header goes from 12 to 8 bytes, so header and
+value fit in exactly 16. `Optional` (16 B) and `OptionalLong` (24 B) stay the same size because of padding.
+These sizes are calculated, and they match the measured allocations. See
+[the other project](../optional-ea-jdk-28-valhalla/README.md#comparing-with-jdk-25-compact-object-headers)
+for a test with the feature off.
+
 Errors up to 0.02 ns are left out. Raw JMH output: [JDK 25](results/2026-12-25-jdk25.json), JDK 28 with
 [preview off](results/2026-12-25-jdk28-ea29-no-preview.json) and
 [on](results/2026-12-25-jdk28-ea29-preview.json).

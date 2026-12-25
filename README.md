@@ -24,8 +24,9 @@
 
 The ranges cover the three mixed lists of employees (`COMBINATIONS`, `EACH_CASE`, `MOSTLY_VALID`),
 with escape analysis on. They are for a chain with the address check nested in it; for a flat chain,
-see [below](#flat-chain-checking-the-address-last). Each difference is against null checks in the same setup, because object
-headers are smaller by default from JDK 27, which lowers the totals for every version.
+see [below](#flat-chain-checking-the-address-last). Each difference is against null checks in the same setup, because compact
+object headers (`-XX:+UseCompactObjectHeaders`) are on by default from JDK 27, which lowers the totals for every version; see
+[the comparison with JDK 25](optional-ea-jdk-28-valhalla/README.md#comparing-with-jdk-25-compact-object-headers).
 
 On one uniform list (`BAD_POSTAL`), preview mode made all three versions 0.4–1.0 ns slower, null
 checks included. The cause wasn't investigated.
