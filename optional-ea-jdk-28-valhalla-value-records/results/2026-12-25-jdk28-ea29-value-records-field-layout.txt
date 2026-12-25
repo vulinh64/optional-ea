@@ -1,0 +1,67 @@
+Layout of class lab/ea/City@0x7b8b700c8e40 extends java/lang/Record@0x7b8b70072490
+Instance fields:
+ @0 RESERVED 8/-
+ @8 REGULAR 4/4 "name" Ljava/lang/String;
+ @12 REGULAR 4/4 "postalCode" Ljava/lang/String;
+ @16 NULL_MARKER 1/1 
+Static fields:
+ @0 RESERVED 120/-
+ @120 REGULAR 4/4 ".null_reset" Ljava/lang/Object;
+ @124 REGULAR 4/4 ".acmp_maps" [I
+Instance size = 24 bytes
+First field offset = 8
+BUFFERED layout: 9/8
+NULL_FREE_NON_ATOMIC_FLAT layout: -/-
+NULL_FREE_ATOMIC_FLAT layout: 8/8
+NULLABLE_ATOMIC_FLAT layout: -/-
+NULLABLE_NON_ATOMIC_FLAT layout: 9/4
+Null marker offset = 16
+Non-oop acmp map <offset,size>: 
+oop acmp map: 8 12 
+
+Layout of class lab/ea/Address@0x7b8b700c8e40 extends java/lang/Record@0x7b8b70072490
+Instance fields:
+ @0 RESERVED 8/-
+ @8 FLAT 9/4 "city" Llab/ea/City; lab/ea/City@0x7b8b700c8e40 NULLABLE_NON_ATOMIC_FLAT
+ @17 NULL_MARKER 1/1 
+ @18 EMPTY 2/1
+ @20 REGULAR 4/4 "line1" Ljava/lang/String;
+ @24 REGULAR 4/4 "line2" Ljava/lang/String;
+Static fields:
+ @0 RESERVED 120/-
+ @120 REGULAR 4/4 ".null_reset" Ljava/lang/Object;
+ @124 REGULAR 4/4 ".acmp_maps" [I
+Instance size = 32 bytes
+First field offset = 8
+BUFFERED layout: 20/4
+NULL_FREE_NON_ATOMIC_FLAT layout: -/-
+NULL_FREE_ATOMIC_FLAT layout: -/-
+NULLABLE_ATOMIC_FLAT layout: -/-
+NULLABLE_NON_ATOMIC_FLAT layout: 20/4
+Null marker offset = 17
+Non-oop acmp map <offset,size>: <16,1> 
+oop acmp map: 8 12 20 24 
+
+Layout of class lab/ea/Employee@0x7b8b700c8e40 extends java/lang/Record@0x7b8b70072490
+Instance fields:
+ @0 RESERVED 8/-
+ @8 FLAT 20/4 "address" Llab/ea/Address; lab/ea/Address@0x7b8b700c8e40 NULLABLE_NON_ATOMIC_FLAT
+ @28 REGULAR 4/4 "age" I
+ @32 REGULAR 4/4 "name" Ljava/lang/String;
+ @36 REGULAR 4/4 "email" Ljava/lang/String;
+ @40 NULL_MARKER 1/1 
+Static fields:
+ @0 RESERVED 120/-
+ @120 REGULAR 4/4 ".null_reset" Ljava/lang/Object;
+ @124 REGULAR 4/4 ".acmp_maps" [I
+Instance size = 48 bytes
+First field offset = 8
+BUFFERED layout: 33/4
+NULL_FREE_NON_ATOMIC_FLAT layout: -/-
+NULL_FREE_ATOMIC_FLAT layout: -/-
+NULLABLE_ATOMIC_FLAT layout: -/-
+NULLABLE_NON_ATOMIC_FLAT layout: 33/4
+Null marker offset = 40
+Non-oop acmp map <offset,size>: <16,2> <28,4> 
+oop acmp map: 8 12 20 24 32 36 
+
